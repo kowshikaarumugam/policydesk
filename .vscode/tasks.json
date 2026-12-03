@@ -1,0 +1,83 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "PolicyDesk: Install Python dependencies",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"pip",
+				"install",
+				"-r",
+				"requirements-dev.txt",
+				"debugpy"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "PolicyDesk: Install web dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"web",
+				"install"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "PolicyDesk: Run tests",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"pytest"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "PolicyDesk: Build web UI",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"web",
+				"run",
+				"build"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "PolicyDesk: Seed demo data",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"scripts.seed"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "PolicyDesk: Train triage model",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"scripts.train_triage"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "PolicyDesk: Final stage files",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"-A"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
