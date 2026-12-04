@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolicyDesk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f2f4f6;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background-color: #0b5470;
+      color: #ffffff;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #dbeafe;
+    }
+
+    .switch-select {
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #8ab4c4;
+      background-color: #ffffff;
+      color: #1f2937;
+    }
+
+    .signout-link {
+      color: #ffffff;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid #d1d5db;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #0b5470;
+      border-bottom-color: #0b5470;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .card h3 {
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      color: #111827;
+      background-color: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .btn {
+      background-color: #0b5470;
+      color: #ffffff;
+      border: 1px solid #0b5470;
+      border-radius: 4px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: #09455c;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #0b5470;
+      border: 1px solid #0b5470;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #f0f7fa;
+    }
+
+    .btn-small {
+      padding: 5px 12px;
+      font-size: 13px;
+    }
+
+    .note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .answer-text {
+      margin: 0;
+      font-size: 15px;
+      color: #111827;
+    }
+
+    .sources-list {
+      margin: 4px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .feedback-row {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0b5470;
+    }
+
+    .ticket-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+
+    .ticket-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background-color: #f9fafb;
+    }
+
+    .ticket-meta {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .ticket-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .ticket-desc {
+      font-size: 13px;
+      margin: 0;
+      color: #374151;
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .kv-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .kv-list li:last-child {
+      border-bottom: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">PolicyDesk</div>
+      <div class="topbar-right" id="topbarControls">
+        <label class="switch-label" for="userSwitch">
+          Switch user:
+          <select id="userSwitch" class="switch-select">
+            <option value="asha">Asha (employee)</option>
+            <option value="ravi">Ravi (HR)</option>
+          </select>
+        </label>
+        <span id="headerUserInfo">asha@acme.example (employee)</span>
+        <button type="button" id="signOutBtn" class="signout-link">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="signedOutCard" class="card hidden">
+      <h2>Signed out</h2>
+      <p>You have signed out of PolicyDesk.</p>
+      <button type="button" id="signInBtn" class="btn">Sign back in</button>
+    </div>
+
+    <div id="workspace">
+      <nav class="tabs" aria-label="Primary">
+        <button type="button" class="tab-btn active" data-tab="ask" id="tabAsk">Ask</button>
+        <button type="button" class="tab-btn" data-tab="helpdesk" id="tabHelpdesk">Helpdesk</button>
+        <button type="button" class="tab-btn" data-tab="mydata" id="tabMyData">My data</button>
+      </nav>
+
+      <!-- ASK TAB -->
+      <section id="panelAsk">
+        <div class="card">
+          <h2>Ask about company policy</h2>
+          <label class="field-label" for="questionInput">Your question</label>
+          <div class="input-row">
+            <input
+              type="text"
+              id="questionInput"
+              value="How many days of annual leave do I get?"
+            />
+            <button type="button" id="askBtn" class="btn">Ask</button>
+          </div>
+          <p class="note">
+            Answers are written by software from your documents and can be wrong. Check the source before acting. Do not type personal details.
+          </p>
+        </div>
+
+        <div class="card hidden" id="answerCard">
+          <h2>Answer</h2>
+          <p class="answer-text" id="answerText"></p>
+
+          <div id="sourcesBlock" class="hidden">
+            <h3>Sources</h3>
+            <ul class="sources-list" id="sourcesList"></ul>
+          </div>
+
+          <div id="raiseTicketBlock" class="hidden" style="margin-top: 12px;">
+            <button type="button" id="raiseTicketBtn" class="btn btn-secondary">Raise a ticket</button>
+          </div>
+
+          <div id="feedbackBlock" class="feedback-row hidden">
+            <span>Was this useful?</span>
+            <button type="button" id="feedbackYesBtn" class="btn btn-secondary btn-small">Yes</button>
+            <button type="button" id="feedbackNoBtn" class="btn btn-secondary btn-small">No</button>
+            <span id="feedbackThanks" class="status-msg hidden" style="margin-top: 0;">Thanks for your feedback</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HELPDESK TAB -->
+      <section id="panelHelpdesk" class="hidden">
+        <div class="card">
+          <h2>Helpdesk</h2>
+          <label class="field-label" for="ticketProblemInput">Describe your problem</label>
+          <textarea id="ticketProblemInput" placeholder="Describe the policy question or issue you need help with..."></textarea>
+          <div style="margin-top: 10px;">
+            <button type="button" id="draftTicketBtn" class="btn">Draft ticket</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="draftPreviewCard">
+          <h2>Ticket preview</h2>
+          <p class="ticket-title" id="previewTitle"></p>
+          <p class="ticket-desc" id="previewDescription"></p>
+          <div style="margin-top: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <button type="button" id="confirmTicketBtn" class="btn">Confirm</button>
+            <span id="ticketCreatedMsg" class="status-msg hidden" style="margin-top: 0;"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Created tickets (<span id="ticketCount">0</span>)</h2>
+          <p id="noTicketsMsg" class="note" style="margin-top: 0;">No tickets created yet.</p>
+          <ul id="createdTicketsList" class="ticket-list"></ul>
+        </div>
+      </section>
+
+      <!-- MY DATA TAB -->
+      <section id="panelMyData" class="hidden">
+        <div class="card">
+          <h2>My data</h2>
+          <ul class="kv-list" id="myDataUserList"></ul>
+          <h3>Documents you may access</h3>
+          <ul class="sources-list" id="myDataDocsList"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const USERS = {
+        asha: {
+          id: "asha",
+          name: "Asha",
+          email: "asha@acme.example",
+          department: "Engineering",
+          role: "employee"
+        },
+        ravi: {
+          id: "ravi",
+          name: "Ravi",
+          email: "ravi@acme.example",
+          department: "HR",
+          role: "HR"
+        }
+      };
+
+      const DOCUMENTS = [
+        {
+          title: "Leave Policy",
+          department: "General",
+          restricted: false,
+          sections: [
+            {
+              title: "Annual leave",
+              text: "Every employee gets 24 days of paid annual leave in a calendar year."
+            },
+            {
+              title: "Sick leave",
+              text: "Employees get 10 days of paid sick leave a year. A doctor's note is needed after 3 days."
+            }
+          ]
+        },
+        {
+          title: "Code of Conduct",
+          department: "General",
+          restricted: false,
+          sections: [
+            {
+              title: "Gifts",
+              text: "Gifts worth more than 50 USD must be reported to your manager."
+            },
+            {
+              title: "Conflict of interest",
+              text: "Tell your manager before taking any outside work."
+            }
+          ]
+        },
+        {
+          title: "Salary Bands",
+          department: "HR",
+          restricted: true,
+          sections: [
+            {
+              title: "Band E3",
+              text: "Band E3 salary range is 40,000 to 55,000 USD a year."
+            }
+          ]
+        }
+      ];
+
+      const STOP_WORDS = new Set([
+        "a", "an", "and", "are", "can", "company", "do", "does", "for",
+        "get", "how", "i", "in", "is", "it", "many", "my", "of", "on",
+        "or", "policy", "the", "to", "what", "when", "where", "who", "you"
+      ]);
+
+      let currentUser = USERS.asha;
+      let lastQuestion = "";
+      let activeDraft = null;
+      const createdTickets = [];
+
+      const userSwitch = document.getElementById("userSwitch");
+      const headerUserInfo = document.getElementById("headerUserInfo");
+      const signOutBtn = document.getElementById("signOutBtn");
+      const signInBtn = document.getElementById("signInBtn");
+      const signedOutCard = document.getElementById("signedOutCard");
+      const workspace = document.getElementById("workspace");
+
+      const tabButtons = {
+        ask: document.getElementById("tabAsk"),
+        helpdesk: document.getElementById("tabHelpdesk"),
+        mydata: document.getElementById("tabMyData")
+      };
+      const panels = {
+        ask: document.getElementById("panelAsk"),
+        helpdesk: document.getElementById("panelHelpdesk"),
+        mydata: document.getElementById("panelMyData")
+      };
+
+      const questionInput = document.getElementById("questionInput");
+      const askBtn = document.getElementById("askBtn");
+      const answerCard = document.getElementById("answerCard");
+      const answerText = document.getElementById("answerText");
+      const sourcesBlock = document.getElementById("sourcesBlock");
+      const sourcesList = document.getElementById("sourcesList");
+      const raiseTicketBlock = document.getElementById("raiseTicketBlock");
+      const raiseTicketBtn = document.getElementById("raiseTicketBtn");
+      const feedbackBlock = document.getElementById("feedbackBlock");
+      const feedbackYesBtn = document.getElementById("feedbackYesBtn");
+      const feedbackNoBtn = document.getElementById("feedbackNoBtn");
+      const feedbackThanks = document.getElementById("feedbackThanks");
+
+      const ticketProblemInput = document.getElementById("ticketProblemInput");
+      const draftTicketBtn = document.getElementById("draftTicketBtn");
+      const draftPreviewCard = document.getElementById("draftPreviewCard");
+      const previewTitle = document.getElementById("previewTitle");
+      const previewDescription = document.getElementById("previewDescription");
+      const confirmTicketBtn = document.getElementById("confirmTicketBtn");
+      const ticketCreatedMsg = document.getElementById("ticketCreatedMsg");
+      const ticketCount = document.getElementById("ticketCount");
+      const noTicketsMsg = document.getElementById("noTicketsMsg");
+      const createdTicketsList = document.getElementById("createdTicketsList");
+
+      const myDataUserList = document.getElementById("myDataUserList");
+      const myDataDocsList = document.getElementById("myDataDocsList");
+
+      function tokenize(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, " ")
+          .split(/\s+/)
+          .filter((word) => word.length > 1 && !STOP_WORDS.has(word));
+      }
+
+      function canUserAccessDoc(user, doc) {
+        if (doc.department === "General" && !doc.restricted) {
+          return true;
+        }
+        return doc.department === user.department;
+      }
+
+      function getAccessibleDocs(user) {
+        return DOCUMENTS.filter((doc) => canUserAccessDoc(user, doc));
+      }
+
+      function findBestMatch(question, docs) {
+        const queryTokens = tokenize(question);
+        if (queryTokens.length === 0) {
+          return null;
+        }
+
+        let bestMatch = null;
+        let bestScore = 0;
+
+        for (const doc of docs) {
+          const docTitleTokens = new Set(tokenize(doc.title));
+          for (const section of doc.sections) {
+            const titleTokens = new Set(tokenize(section.title));
+            const textTokens = new Set(tokenize(section.text));
+            let score = 0;
+
+            for (const token of queryTokens) {
+              if (titleTokens.has(token)) {
+                score += 3;
+              }
+              if (textTokens.has(token)) {
+                score += 2;
+              }
+              if (docTitleTokens.has(token)) {
+                score += 1;
+              }
+            }
+
+            if (score > bestScore) {
+              bestScore = score;
+              bestMatch = { doc, section, score };
+            }
+          }
+        }
+
+        return bestScore >= 2 ? bestMatch : null;
+      }
+
+      function callModel(match) {
+        const citationIndex = 1;
+        return {
+          answer: `${match.section.text} [${citationIndex}]`,
+          sources: [`[${citationIndex}] ${match.doc.title}: ${match.section.title}`]
+        };
+      }
+
+      function resetAnswerCard() {
+        answerCard.classList.add("hidden");
+        answerText.textContent = "";
+        sourcesList.innerHTML = "";
+        sourcesBlock.classList.add("hidden");
+        raiseTicketBlock.classList.add("hidden");
+        feedbackBlock.classList.add("hidden");
+        feedbackYesBtn.disabled = false;
+        feedbackNoBtn.disabled = false;
+        feedbackThanks.classList.add("hidden");
+      }
+
+      function handleAsk() {
+        const question = questionInput.value.trim();
+        lastQuestion = question;
+        resetAnswerCard();
+
+        if (!question) {
+          console.log("model not called");
+          answerText.textContent = "Not found in the policy documents";
+          raiseTicketBlock.classList.remove("hidden");
+          answerCard.classList.remove("hidden");
+          return;
+        }
+
+        const accessibleDocs = getAccessibleDocs(currentUser);
+        const accessibleMatch = findBestMatch(question, accessibleDocs);
+
+        if (accessibleMatch) {
+          const result = callModel(accessibleMatch);
+          answerText.textContent = result.answer;
+
+          for (const source of result.sources) {
+            const li = document.createElement("li");
+            li.textContent = source;
+            sourcesList.appendChild(li);
+          }
+          sourcesBlock.classList.remove("hidden");
+          feedbackBlock.classList.remove("hidden");
+          answerCard.classList.remove("hidden");
+          return;
+        }
+
+        const restrictedDocs = DOCUMENTS.filter((doc) => !canUserAccessDoc(currentUser, doc));
+        const restrictedMatch = findBestMatch(question, restrictedDocs);
+
+        console.log("model not called");
+
+        if (restrictedMatch) {
+          answerText.textContent = "You do not have access to that document";
+          answerCard.classList.remove("hidden");
+          return;
+        }
+
+        answerText.textContent = "Not found in the policy documents";
+        raiseTicketBlock.classList.remove("hidden");
+        answerCard.classList.remove("hidden");
+      }
+
+      function switchTab(tabName) {
+        for (const key of Object.keys(tabButtons)) {
+          tabButtons[key].classList.toggle("active", key === tabName);
+          panels[key].classList.toggle("hidden", key !== tabName);
+        }
+        if (tabName === "mydata") {
+          renderMyData();
+        }
+      }
+
+      function renderHeader() {
+        headerUserInfo.textContent = `${currentUser.email} (${currentUser.role})`;
+      }
+
+      function renderMyData() {
+        myDataUserList.innerHTML = "";
+        const fields = [
+          ["Name", currentUser.name],
+          ["Email", currentUser.email],
+          ["Department", currentUser.department],
+          ["Role", currentUser.role]
+        ];
+        for (const [label, value] of fields) {
+          const li = document.createElement("li");
+          const strong = document.createElement("strong");
+          strong.textContent = `${label}: `;
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(value));
+          myDataUserList.appendChild(li);
+        }
+
+        myDataDocsList.innerHTML = "";
+        const accessibleDocs = getAccessibleDocs(currentUser);
+        for (const doc of accessibleDocs) {
+          const li = document.createElement("li");
+          li.textContent = doc.title;
+          myDataDocsList.appendChild(li);
+        }
+      }
+
+      function renderTicketsList() {
+        ticketCount.textContent = String(createdTickets.length);
+        noTicketsMsg.classList.toggle("hidden", createdTickets.length > 0);
+        createdTicketsList.innerHTML = "";
+
+        for (const ticket of createdTickets) {
+          const li = document.createElement("li");
+          li.className = "ticket-item";
+
+          const meta = document.createElement("div");
+          meta.className = "ticket-meta";
+          meta.textContent = `${ticket.id} • ${ticket.requester} (${ticket.department})`;
+
+          const title = document.createElement("p");
+          title.className = "ticket-title";
+          title.textContent = ticket.title;
+
+          const desc = document.createElement("p");
+          desc.className = "ticket-desc";
+          desc.textContent = ticket.description;
+
+          li.appendChild(meta);
+          li.appendChild(title);
+          li.appendChild(desc);
+          createdTicketsList.appendChild(li);
+        }
+      }
+
+      function handleDraftTicket() {
+        const problem = ticketProblemInput.value.trim();
+        if (!problem) {
+          return;
+        }
+        const shortTitle = problem.length > 60 ? `${problem.slice(0, 57)}...` : problem;
+        activeDraft = {
+          title: `Policy inquiry: ${shortTitle}`,
+          description: `Employee ${currentUser.name} (${currentUser.email}, ${currentUser.department}) requested assistance with: "${problem}"`,
+          confirmed: false
+        };
+
+        previewTitle.textContent = activeDraft.title;
+        previewDescription.textContent = activeDraft.description;
+        confirmTicketBtn.disabled = false;
+        ticketCreatedMsg.textContent = "";
+        ticketCreatedMsg.classList.add("hidden");
+        draftPreviewCard.classList.remove("hidden");
+      }
+
+      function handleConfirmTicket() {
+        if (!activeDraft || activeDraft.confirmed) {
+          return;
+        }
+        activeDraft.confirmed = true;
+        confirmTicketBtn.disabled = true;
+
+        const nextNumber = String(createdTickets.length + 1).padStart(3, "0");
+        const ticketId = `TCK-${nextNumber}`;
+        createdTickets.push({
+          id: ticketId,
+          title: activeDraft.title,
+          description: activeDraft.description,
+          requester: currentUser.email,
+          department: currentUser.department
+        });
+
+        ticketCreatedMsg.textContent = `Ticket ${ticketId} created`;
+        ticketCreatedMsg.classList.remove("hidden");
+        renderTicketsList();
+      }
+
+      function handleFeedbackClick() {
+        feedbackYesBtn.disabled = true;
+        feedbackNoBtn.disabled = true;
+        feedbackThanks.classList.remove("hidden");
+      }
+
+      userSwitch.addEventListener("change", () => {
+        currentUser = USERS[userSwitch.value] || USERS.asha;
+        renderHeader();
+        resetAnswerCard();
+        renderMyData();
+      });
+
+      signOutBtn.addEventListener("click", () => {
+        workspace.classList.add("hidden");
+        document.getElementById("topbarControls").classList.add("hidden");
+        signedOutCard.classList.remove("hidden");
+      });
+
+      signInBtn.addEventListener("click", () => {
+        signedOutCard.classList.add("hidden");
+        document.getElementById("topbarControls").classList.remove("hidden");
+        workspace.classList.remove("hidden");
+      });
+
+      for (const [tabName, btn] of Object.entries(tabButtons)) {
+        btn.addEventListener("click", () => switchTab(tabName));
+      }
+
+      askBtn.addEventListener("click", handleAsk);
+      questionInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          handleAsk();
+        }
+      });
+
+      raiseTicketBtn.addEventListener("click", () => {
+        ticketProblemInput.value = lastQuestion || questionInput.value.trim();
+        switchTab("helpdesk");
+        ticketProblemInput.focus();
+      });
+
+      feedbackYesBtn.addEventListener("click", handleFeedbackClick);
+      feedbackNoBtn.addEventListener("click", handleFeedbackClick);
+
+      draftTicketBtn.addEventListener("click", handleDraftTicket);
+      confirmTicketBtn.addEventListener("click", handleConfirmTicket);
+
+      renderHeader();
+      renderMyData();
+      renderTicketsList();
+    })();
+  </script>
+</body>
+</html>
